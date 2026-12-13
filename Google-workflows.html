@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UIUC Faculty Guide: Google AI &amp; Workspace Data Protection and Publication</title>
+  <style>
+    :root {
+      --illini-blue: #13294B;
+      --illini-orange: #FF5F05;
+      --prairie-green: #006230;
+      --altgeld-red: #A72F10;
+      --berry: #5C0E41;
+      --bg-page: #F8F9FA;
+      --bg-surface: #FFFFFF;
+      --border-light: #D0D7DE;
+      --text-primary: #1F2328;
+      --text-secondary: #424A53;
+      --focus-ring: #FF5F05;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+    }
+
+    /* Skip Link for Keyboard Accessibility */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 16px;
+      background: var(--illini-blue);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 0 0 4px 4px;
+      z-index: 1000;
+      transition: top 0.15s ease-in-out;
+    }
+
+    .skip-link:focus {
+      top: 0;
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--illini-blue);
+      color: #FFFFFF;
+      border-bottom: 5px solid var(--illini-orange);
+      padding: 2rem 1.5rem 1.75rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #FF9E66;
+      margin: 0 0 0.4rem 0;
+    }
+
+    header h1 {
+      margin: 0 0 0.75rem 0;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    header p {
+      margin: 0;
+      max-width: 78ch;
+      color: #E6ECF5;
+      font-size: 1.05rem;
+    }
+
+    /* Main Content */
+    main {
+      padding: 1.75rem 1.5rem 3.5rem;
+    }
+
+    /* Accessible Tab Navigation */
+    .tablist-wrapper {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 0.75rem 0.75rem 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-bottom: 2px solid var(--illini-blue);
+    }
+
+    [role="tab"] {
+      appearance: none;
+      background-color: #EEF2F6;
+      color: var(--illini-blue);
+      border: 1px solid var(--border-light);
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      padding: 0.8rem 1.25rem;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    [role="tab"]:hover {
+      background-color: #E1E8F0;
+    }
+
+    [role="tab"][aria-selected="true"] {
+      background-color: var(--illini-blue);
+      color: #FFFFFF;
+      border-color: var(--illini-blue);
+      box-shadow: inset 0 -3px 0 var(--illini-orange);
+    }
+
+    [role="tab"]:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+      z-index: 2;
+    }
+
+    .tab-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background-color: var(--illini-orange);
+      color: #FFFFFF;
+    }
+
+    [role="tab"][aria-selected="false"] .tab-pill {
+      background-color: var(--illini-blue);
+      color: #FFFFFF;
+    }
+
+    /* Tab Panels */
+    [role="tabpanel"] {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    [role="tabpanel"][hidden] {
+      display: none;
+    }
+
+    h2 {
+      color: var(--illini-blue);
+      font-size: 1.45rem;
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+      border-bottom: 2px solid #E8EEF5;
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      color: var(--illini-blue);
+      font-size: 1.15rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-top: 0;
+      margin-bottom: 1rem;
+    }
+
+    /* Callout Box */
+    .callout {
+      border-left: 4px solid var(--illini-blue);
+      background-color: #F2F6FA;
+      padding: 1rem 1.25rem;
+      border-radius: 0 6px 6px 0;
+      margin: 1.25rem 0;
+    }
+
+    .callout strong {
+      color: var(--illini-blue);
+    }
+
+    /* Workflow Pipeline Visual Bar */
+    .pipeline-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.75rem;
+      background-color: #F2F6FA;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      padding: 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    .pipeline-stage {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--illini-blue);
+      border-radius: 4px;
+      padding: 0.75rem 0.9rem;
+    }
+
+    .pipeline-stage strong {
+      display: block;
+      color: var(--illini-blue);
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .pipeline-stage span {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* Workflow Grid & Cards */
+    .workflow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .workflow-card {
+      border: 1px solid var(--border-light);
+      border-top: 5px solid var(--prairie-green);
+      border-radius: 6px;
+      padding: 1.35rem;
+      background-color: #FCFCFD;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .workflow-card.gcp-card {
+      border-top-color: var(--berry);
+    }
+
+    .workflow-card h3 {
+      margin-top: 0;
+      color: var(--prairie-green);
+      font-size: 1.2rem;
+    }
+
+    .workflow-card.gcp-card h3 {
+      color: var(--berry);
+    }
+
+    .workflow-meta {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background-color: #EEF2F6;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      margin-bottom: 0.85rem;
+      display: inline-block;
+    }
+
+    .workflow-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .workflow-steps li {
+      position: relative;
+      padding-left: 1.65rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .workflow-steps li:last-child {
+      margin-bottom: 0;
+    }
+
+    .step-num {
+      position: absolute;
+      left: 0;
+      top: 0.15rem;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 50%;
+      background-color: var(--illini-blue);
+      color: #FFFFFF;
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .workflow-outcome {
+      margin-top: 1.1rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive Table */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+      background-color: var(--bg-surface);
+    }
+
+    caption {
+      caption-side: top;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--illini-blue);
+      padding: 0.85rem 1rem;
+      background-color: #F2F6FA;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    thead th {
+      background-color: var(--illini-blue);
+      color: #FFFFFF;
+      font-weight: 600;
+      padding: 0.85rem 1rem;
+      border-bottom: 2px solid var(--illini-orange);
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+    }
+
+    tbody th {
+      color: var(--illini-blue);
+      font-weight: 700;
+      background-color: #FAFBFC;
+      width: 22%;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Status Badges */
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-bottom: 0.35rem;
+    }
+
+    .badge-approved {
+      background-color: #E6F4EC;
+      color: var(--prairie-green);
+      border: 1px solid var(--prairie-green);
+    }
+
+    .badge-conditional {
+      background-color: #F7EDF4;
+      color: var(--berry);
+      border: 1px solid var(--berry);
+    }
+
+    .badge-restricted {
+      background-color: #FDF0ED;
+      color: var(--altgeld-red);
+      border: 1px solid var(--altgeld-red);
+    }
+
+    /* Guardrails & Checklist Cards */
+    .guardrail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .guardrail-card {
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--altgeld-red);
+      border-radius: 6px;
+      padding: 1.15rem 1.25rem;
+      background-color: #FFFFFF;
+    }
+
+    .guardrail-card.info-card {
+      border-left-color: var(--illini-blue);
+    }
+
+    .guardrail-card h3 {
+      margin-top: 0;
+      font-size: 1.08rem;
+      color: var(--altgeld-red);
+    }
+
+    .guardrail-card.info-card h3 {
+      color: var(--illini-blue);
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background-color: #F0F3F6;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      color: var(--illini-blue);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--illini-blue);
+      color: #D8E2F0;
+      padding: 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer p {
+      margin: 0;
+    }
+
+    a:focus,
+    [tabindex]:focus {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .tablist-wrapper {
+        display: none;
+      }
+      [role="tabpanel"],
+      [role="tabpanel"][hidden] {
+        display: block !important;
+        border: 1px solid #999999;
+        border-radius: 6px;
+        margin-bottom: 1.5rem;
+        break-inside: avoid;
+      }
+      header {
+        background: #FFFFFF;
+        color: #000000;
+        border-bottom: 3px solid #000000;
+      }
+      header p, .eyebrow {
+        color: #000000;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header>
+    <div class="container">
+      <p class="eyebrow">University of Illinois Urbana-Champaign &bull; Faculty Reference</p>
+      <h1>Google AI &amp; Workspace Guide: Inference, Generation, and Protected Publication</h1>
+      <p>
+        Navigate NetID-authenticated Google tools under the institutional Data Protection Agreement (DPA)
+        and execute complete instructional workflows inside the UIUC FERPA boundary.
+      </p>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="callout" role="note">
+      <strong>Account Verification Check:</strong> Before entering sensitive or student data, select your profile icon in the upper-right corner of Gemini or Workspace and confirm it reads <strong>&ldquo;Managed by illinois.edu&rdquo;</strong> (<code>NetID@illinois.edu</code>) rather than a personal <code>@gmail.com</code> profile.
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tablist-wrapper" role="tablist" aria-label="Faculty Guide Sections">
+      <button
+        type="button"
+        role="tab"
+        id="tab-workflows"
+        aria-selected="true"
+        aria-controls="panel-workflows"
+        tabindex="0">
+        End-to-End Protected Workflows <span class="tab-pill">Start Here</span>
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-matrix"
+        aria-selected="false"
+        aria-controls="panel-matrix"
+        tabindex="-1">
+        Tool &amp; FERPA Reference Matrix
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id="tab-guardrails"
+        aria-selected="false"
+        aria-controls="panel-guardrails"
+        tabindex="-1">
+        Compliance Guardrails &amp; Verification
+      </button>
+    </div>
+
+    <!-- Panel 1: End-to-End Protected Workflows (Default Active) -->
+    <section
+      id="panel-workflows"
+      role="tabpanel"
+      aria-labelledby="tab-workflows"
+      tabindex="0">
+      <h2>End-to-End Protected Workflows (Inference &rarr; Generation &rarr; Publication)</h2>
+      <p>
+        To analyze course materials, generate instructional artifacts, and disburse content to students without leaving the UIUC FERPA boundary, choose the pathway that matches your deliverable.
+      </p>
+
+      <div class="pipeline-banner" aria-label="Three stages of a protected AI workflow">
+        <div class="pipeline-stage">
+          <strong>Stage 1: Inference</strong>
+          <span>Query, summarize, or synthesize course files and prompts inside a DPA-covered tool.</span>
+        </div>
+        <div class="pipeline-stage">
+          <strong>Stage 2: Generation</strong>
+          <span>Produce study guides, audio/video overviews, rubrics, or standalone HTML/JS activities.</span>
+        </div>
+        <div class="pipeline-stage">
+          <strong>Stage 3: Publication</strong>
+          <span>Disburse via approved institutional channels (Canvas, Google Sites, Classroom, or Drive).</span>
+        </div>
+      </div>
+
+      <div class="workflow-grid">
+        <article class="workflow-card">
+          <div>
+            <span class="workflow-meta">Zero Setup &bull; Default NetID Access</span>
+            <h3>Pathway A: Grounded Course &amp; Media Pipeline</h3>
+            <p><em>Best for turning syllabi, readings, or lecture notes into study guides and audio/video overviews.</em></p>
+            <ol class="workflow-steps">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <strong>Inference (NotebookLM):</strong> Sign in at <code>notebooklm.google.com</code> with your NetID. Upload course PDFs, Docs, or Slides and query them to extract themes, student misconceptions, or rubric alignments.
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <strong>Generation (NotebookLM):</strong> Generate structured briefing docs, study guides, or <strong>Audio/Video Overviews</strong> grounded strictly in your uploaded sources.
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <strong>Publication (Drive &rarr; Sites / Canvas):</strong> Save generated notes to <strong>Google Docs</strong> or download media files to institutional <strong>Google Drive</strong>, then embed or link them in <strong>Google Sites</strong>, <strong>Google Classroom</strong>, or <strong>Canvas LMS</strong>.
+              </li>
+            </ol>
+          </div>
+          <div class="workflow-outcome">
+            <strong>Data Boundary:</strong> Fully inside UIUC FERPA Core Services from upload to student delivery.
+          </div>
+        </article>
+
+        <article class="workflow-card">
+          <div>
+            <span class="workflow-meta">Zero Setup &bull; Default NetID Access</span>
+            <h3>Pathway B: Interactive Web &amp; Document Pipeline</h3>
+            <p><em>Best for drafting instructional guides, rubrics, or standalone HTML/JS learning tools.</em></p>
+            <ol class="workflow-steps">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <strong>Inference &amp; Generation (Gemini):</strong> Open <code>gemini.google.com</code> (confirming <em>Managed by illinois.edu</em>) or use the Gemini side panel inside <strong>Google Docs</strong> or <strong>Slides</strong> to draft text or self-contained HTML/JS widgets.
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <strong>Refinement (Workspace Core):</strong> Export Gemini responses directly to <strong>Google Docs</strong> or <strong>Google Sheets</strong> in one click so artifacts remain stored in institutional Google Drive.
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <strong>Publication (Google Sites / Canvas):</strong> Publish directly via <strong>Google Sites</strong> (supporting embedded Docs, Slides, Forms, and custom HTML/JS blocks) or share view-only Drive links inside <strong>Canvas LMS</strong>.
+              </li>
+            </ol>
+          </div>
+          <div class="workflow-outcome">
+            <strong>Data Boundary:</strong> Fully inside UIUC FERPA Core Services; avoids email distribution entirely.
+          </div>
+        </article>
+
+        <article class="workflow-card gcp-card">
+          <div>
+            <span class="workflow-meta">Unit IT Provisioning Required</span>
+            <h3>Pathway C: Custom Student-Facing AI Apps</h3>
+            <p><em>Required only when students interact directly with a live LLM endpoint inside a custom web app.</em></p>
+            <ol class="workflow-steps">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <strong>Provisioning (GCP):</strong> Request a unit-provisioned <strong>Google Cloud Platform (GCP)</strong> project and billing account covered under university cloud agreements.
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <strong>Inference &amp; Generation (Vertex AI):</strong> Route live model calls through <strong>Vertex AI</strong> rather than personal or self-serve Google AI Studio API keys.
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <strong>Publication (Cloud Run / Firebase):</strong> Deploy the application on <strong>Cloud Run</strong> or <strong>Firebase Hosting</strong> gated by institutional SSO/access controls, and link it from <strong>Canvas LMS</strong>.
+              </li>
+            </ol>
+          </div>
+          <div class="workflow-outcome">
+            <strong>Data Boundary:</strong> Protected under GCP BAA/DPA once configured by unit IT; not self-serve.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Panel 2: Quick-Reference Matrix -->
+    <section
+      id="panel-matrix"
+      role="tabpanel"
+      aria-labelledby="tab-matrix"
+      tabindex="0"
+      hidden>
+      <h2>Tool &amp; Data Protection Reference Matrix</h2>
+      <p>
+        Status reflects University of Illinois Urbana-Champaign (UIUC) Technology Services guidance (effective October/November 2026)
+        when signed in with an institutional <code>@illinois.edu</code> account.
+      </p>
+
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="Scrollable quick-reference table">
+        <table>
+          <caption>UIUC Faculty Quick-Reference: Google AI &amp; Workspace Data Protection and Publication Channels</caption>
+          <thead>
+            <tr>
+              <th scope="col">Google Tool / Platform</th>
+              <th scope="col">NetID Login Access</th>
+              <th scope="col">UIUC FERPA Status</th>
+              <th scope="col">Allowed Publication &amp; Disbursement Channels</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Google Gemini<br><code>gemini.google.com</code></th>
+              <td>
+                <strong>Yes &mdash; Default.</strong> Sign in with NetID; verify profile displays &ldquo;Managed by illinois.edu&rdquo;.
+              </td>
+              <td>
+                <span class="badge badge-approved">Approved for FERPA Data</span><br>
+                Covered by institutional DPA; prompts are not used for model training or human review.
+              </td>
+              <td>
+                Export directly to <strong>Google Docs</strong> or <strong>Google Sheets</strong>, then publish via <strong>Google Sites</strong>, <strong>Google Classroom</strong>, or <strong>Canvas LMS</strong>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">NotebookLM<br>(Gemini Notebook)</th>
+              <td>
+                <strong>Yes &mdash; Default.</strong> Sign in with NetID at <code>notebooklm.google.com</code>.
+              </td>
+              <td>
+                <span class="badge badge-approved">Approved for FERPA Data</span><br>
+                Source-grounded inference covered under institutional DPA; prompts are not retained post-session.
+              </td>
+              <td>
+                Save notes to <strong>Google Docs</strong> or download Audio/Video Overviews to <strong>Google Drive</strong>; share via restricted Drive links, <strong>Google Sites</strong>, or <strong>Canvas LMS</strong>.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Workspace Core Apps<br>(Drive, Docs, Sheets, Slides, Forms, Sites, Classroom)</th>
+              <td>
+                <strong>Yes &mdash; Default.</strong> Provisioned automatically via <code>@illinois.edu</code> Google Workspace account.
+              </td>
+              <td>
+                <span class="badge badge-approved">Approved for FERPA Data</span><br>
+                Applies to listed Core Services. <strong>Exception:</strong> Gmail and unreviewed third-party add-ons are excluded.
+              </td>
+              <td>
+                <strong>Google Drive</strong> links (restricted to <code>@illinois.edu</code> or course rosters), <strong>Google Sites</strong>, <strong>Google Classroom</strong>, or <strong>Canvas LMS</strong> embeds.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Google Cloud Platform<br>(GCP / Vertex AI)</th>
+              <td>
+                <strong>Requires Setup.</strong> Uses NetID, but requires a unit-provisioned GCP project and billing account.
+              </td>
+              <td>
+                <span class="badge badge-conditional">Protected via GCP BAA/DPA</span><br>
+                Covered once provisioned under university cloud agreements (not covered under default self-serve Workspace settings).
+              </td>
+              <td>
+                Custom web apps hosted on <strong>Cloud Run</strong> or <strong>Firebase Hosting</strong> (configured with SSO/access controls) or campus API endpoints.
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Gmail, Google AI Studio &amp; Colab</th>
+              <td>
+                <strong>Varies.</strong> Gmail is available if enabled; AI Studio and Colab sit in Additional Services.
+              </td>
+              <td>
+                <span class="badge badge-restricted">Not Approved for FERPA</span><br>
+                Excluded from UIUC&rsquo;s FERPA Core Service boundary. Use only for non-sensitive, public data.
+              </td>
+              <td>
+                Do not use for FERPA-protected student records, grading feedback, or confidential course materials.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Panel 3: Compliance Guardrails -->
+    <section
+      id="panel-guardrails"
+      role="tabpanel"
+      aria-labelledby="tab-guardrails"
+      tabindex="0"
+      hidden>
+      <h2>Compliance Guardrails &amp; Session Verification</h2>
+      <p>
+        Even when using NetID-authenticated tools, specific Workspace features and browser configurations can inadvertently expose student records or confidential research.
+      </p>
+
+      <div class="guardrail-grid">
+        <article class="guardrail-card">
+          <h3>1. Avoid the &ldquo;Gmail Trap&rdquo;</h3>
+          <p>
+            Although Gmail appears in the Google Workspace app launcher, UIUC Technology Services explicitly excludes Gmail from FERPA approval. Never use Gemini inside Gmail or email FERPA-protected outputs via Gmail; always disburse materials through <strong>Canvas LMS</strong>, <strong>Google Classroom</strong>, <strong>Google Sites</strong>, or restricted <strong>Drive</strong> links.
+          </p>
+        </article>
+
+        <article class="guardrail-card">
+          <h3>2. Third-Party Workspace Add-Ons</h3>
+          <p>
+            External extensions installed inside Docs, Sheets, Slides, or Forms sit outside the standard Google DPA. Do not connect unapproved add-ons to files containing student data without a Digital Risk review via <code>digitalrisk@illinois.edu</code>.
+          </p>
+        </article>
+
+        <article class="guardrail-card">
+          <h3>3. Google AI Studio &amp; Colab Boundaries</h3>
+          <p>
+            Google AI Studio and Colab operate as Additional Google Services outside the FERPA Core boundary, and Colab runtimes are ephemeral. Limit those environments strictly to public, non-sensitive datasets.
+          </p>
+        </article>
+
+        <article class="guardrail-card info-card">
+          <h3>4. Separate Browser Profiles</h3>
+          <p>
+            Use dedicated Chrome or Edge browser profiles—one signed into <code>NetID@illinois.edu</code> and a separate profile for personal <code>@gmail.com</code> accounts—so Gemini sessions, Drive permissions, and NotebookLM sources never cross accounts.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        University of Illinois Urbana-Champaign &bull; Center for Innovation in Teaching &amp; Learning (CITL) &bull;
+        Verify current service status with UIUC Technology Services Cybersecurity &amp; Digital Risk Management.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const tablist = document.querySelector('[role="tablist"]');
+      if (!tablist) return;
+
+      const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+      const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+
+      function activateTab(newTab, setFocus = true) {
+        tabs.forEach((tab, index) => {
+          const isSelected = tab === newTab;
+          tab.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+          tab.setAttribute('tabindex', isSelected ? '0' : '-1');
+          if (panels[index]) {
+            panels[index].hidden = !isSelected;
+          }
+        });
+        if (setFocus) {
+          newTab.focus();
+        }
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activateTab(tab, false);
+        });
+
+        tab.addEventListener('keydown', (event) => {
+          const currentIndex = tabs.indexOf(tab);
+          let targetIndex = null;
+
+          if (event.key === 'ArrowRight') {
+            targetIndex = (currentIndex + 1) % tabs.length;
+          } else if (event.key === 'ArrowLeft') {
+            targetIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          } else if (event.key === 'Home') {
+            targetIndex = 0;
+          } else if (event.key === 'End') {
+            targetIndex = tabs.length - 1;
+          }
+
+          if (targetIndex !== null) {
+            event.preventDefault();
+            activateTab(tabs[targetIndex], true);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
