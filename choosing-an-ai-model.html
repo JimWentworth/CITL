@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How Illinois faculty can interpret AI model labels and choose a tool for a teaching task.">
+<title>Choosing an AI model for teaching | Illinois faculty guide</title>
+<style>
+:root{--blue:#13294b;--orange:#ff5f05;--ice:#edf3fa;--ink:#202b38;--dim:#4c5b6d;--stroke:#c9d5e2;--paper:#fff}
+*{box-sizing:border-box}html{scroll-padding-top:1rem}body{margin:0;background:var(--paper);color:var(--ink);font:1.0625rem/1.62 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:#194e85;text-underline-offset:.19em;text-decoration-thickness:.09em}a:hover{text-decoration-thickness:.15em}:focus-visible{outline:3px solid #175a99;outline-offset:4px}.skip{position:absolute;left:.6rem;top:0;background:#fff;color:var(--blue);padding:.7rem;z-index:2;transform:translateY(-110%)}.skip:focus{transform:translateY(0)}
+.wrap{max-width:76rem;width:100%;margin-inline:auto;padding-inline:clamp(1rem,5vw,4rem)}.mast{background:#fff;color:var(--blue);border-top:.35rem solid var(--orange)}.mast .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1.5rem;padding-block:.85rem}.brand{display:flex;align-items:center;gap:.75rem;font-size:.91rem;font-weight:700;line-height:1.25}.brand img{width:1.7rem;height:2.46rem;object-fit:contain}.mast nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem;font-size:.92rem}
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}.hero .wrap{min-height:22rem;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(13rem,1fr);gap:1.5rem;align-items:center;padding-block:clamp(2rem,5vw,4.6rem)}.eyebrow,.type{font-size:.85rem;font-weight:800;letter-spacing:.105em;text-transform:uppercase}.hero .eyebrow{color:#ffc3a2}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(2.5rem,6.4vw,5.5rem);line-height:1;letter-spacing:-.055em;max-width:13ch}h2{font-size:clamp(1.8rem,3.8vw,2.85rem);line-height:1.08;letter-spacing:-.032em;color:var(--blue)}h3{color:var(--blue);font-size:1.24rem;line-height:1.23}.hero p:last-child{margin-top:1rem;color:#e2ebf7;max-width:34rem}.hero .eyebrow{margin-bottom:.9rem}.diagram{display:block;max-width:24rem;width:100%;margin-inline:auto;height:auto}
+section{padding-block:clamp(2rem,4vw,3.7rem)}section .lede{max-width:70ch;margin:.65rem 0 1.4rem}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}.card{border:1px solid var(--stroke);border-top:.26rem solid var(--orange);padding:1rem;border-radius:.12rem;background:#fff}.card .type{color:var(--dim);margin-bottom:.42rem}.card p:last-child{margin-top:.55rem;font-size:1rem}.overlap{margin-top:1.25rem;padding:.88rem 1rem;background:var(--ice);border-left:.3rem solid var(--blue)}
+.working{background:var(--ice)}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;padding:0;margin:1.15rem 0;counter-reset:step}.steps li{background:#fff;border:1px solid var(--stroke);padding:1rem}.steps li:before{counter-increment:step;content:counter(step);display:grid;place-items:center;background:var(--blue);color:#fff;border-radius:50%;width:1.8rem;height:1.8rem;font-weight:800;margin-bottom:.65rem}.steps p{margin-top:.5rem}.example{background:var(--blue);color:#fff;padding:clamp(1rem,3vw,1.8rem);border-left:.32rem solid var(--orange)}.example h3{color:#fff}.example p{margin-top:.65rem}.example .type{color:#ffc3a2;margin:0 0 .55rem}
+details{margin-top:1rem;border:1px solid var(--stroke);padding:.8rem 1rem;background:white}summary{cursor:pointer;font-weight:750;color:var(--blue)}details dl{margin:.85rem 0 0}dt{font-weight:750;color:var(--blue)}dd{margin:.08rem 0 .65rem}dd:last-child{margin-bottom:0}.sources{display:flex;gap:.4rem 1.25rem;flex-wrap:wrap;padding:0;list-style:none;margin:.8rem 0 0}.resources{border-top:1px solid var(--stroke);margin-top:1.4rem;padding-top:1.25rem}footer{border-top:1px solid var(--stroke);font-size:.875rem;color:var(--dim);padding-block:1rem}
+@media(max-width:56rem){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:42rem){.hero .wrap{grid-template-columns:1fr}.diagram{display:none}.steps{grid-template-columns:1fr}}@media(max-width:31rem){.cards{grid-template-columns:1fr}}@media print{.skip,.mast nav,.diagram{display:none}.hero .wrap{min-height:0;display:block}.hero,.example,.working{background:white;color:black}.hero p:last-child,.example h3,.hero .eyebrow,.example .type{color:#13294b}h1{font-size:34pt}.card,.steps li,.example{break-inside:avoid}section{padding-block:1rem}a{color:#13294b}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wrap"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDIgMzUwIj4KICA8dGl0bGU+QmxvY2sgSSBpbiBJbGxpbmkgb3JhbmdlPC90aXRsZT4KICA8c3R5bGU+CiAgICAuYmxvY2staS1vdXRsaW5lIHsgZmlsbDogIzEzMjk0QjsgfQogICAgLmJsb2NrLWktZmlsbCB7IGZpbGw6ICNGRjVGMDU7IH0KICA8L3N0eWxlPgogIDxwYXRoIGNsYXNzPSJibG9jay1pLW91dGxpbmUiIGQ9Ik0yNDIgOTRWMEgwdjk0aDU0djE2Mkgwdjk0aDI0MnYtOTRoLTU0Vjk0em0tNTQgMTc1aDQxdjY4SDEzdi02OGg0MXExMi0xIDEzLTEzVjk0cS0xLTEyLTEzLTEzSDEzVjEzaDIxNnY2OGgtNDFxLTEyIDEtMTMgMTN2MTYycTEgMTIgMTMgMTMiLz4KICA8cGF0aCBjbGFzcz0iYmxvY2staS1maWxsIiBkPSJNMTg4IDgxaDQxVjEzSDEzdjY4aDQxcTEyIDEgMTMgMTN2MTYycS0xIDEyLTEzIDEzSDEzdjY4aDIxNnYtNjhoLTQxcS0xMi0xLTEzLTEzVjk0cTEtMTIgMTMtMTMiLz4KPC9zdmc+Cg==" alt="" width="28" height="40"><span>University of Illinois<br>Urbana-Champaign</span></div><nav aria-label="On this page"><a href="#labels">Read model labels</a><a href="#choose">Choose for a task</a><a href="#resources">Campus resources</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap"><div><p class="eyebrow">Faculty guide · Teaching with AI</p><h1>Choosing an AI model for teaching</h1><p>Model labels describe different things. Start with the teaching task and what you’re allowed to share, then compare what the tools actually do.</p></div>
+<svg class="diagram" viewBox="0 0 420 360" aria-hidden="true" focusable="false"><g fill="none" stroke="#768eaa" stroke-width="2"><path d="M210 177L84 83M210 177l124-94M210 177L84 274M210 177l124 97"/><circle cx="210" cy="177" r="67" stroke-dasharray="3 7"/></g><g fill="#fff" stroke="#ff5f05" stroke-width="4"><circle cx="210" cy="177" r="51"/><rect x="23" y="57" width="121" height="51" rx="25"/><rect x="275" y="57" width="121" height="51" rx="25"/><rect x="23" y="250" width="121" height="51" rx="25"/><rect x="275" y="250" width="121" height="51" rx="25"/></g><g fill="#13294b" text-anchor="middle" font-size="19" font-weight="750" font-family="system-ui,sans-serif"><text x="210" y="172">One</text><text x="210" y="195">model</text><text x="84" y="89">Inputs</text><text x="335" y="89">Size</text><text x="84" y="282">Design</text><text x="335" y="282">Training</text></g></svg></div></div>
+<section id="labels" class="wrap" aria-labelledby="labels-title">
+<h2 id="labels-title">Four ways to read a model label</h2><p class="lede">These are four questions you can ask about the same model, not four competing categories.</p>
+<div class="cards">
+<article class="card"><p class="type">Inputs &amp; outputs</p><h3>What can it handle?</h3><p>A <strong>vision-language model (VLM)</strong> works with images and language. Check what the specific tool accepts and produces. Reading a chart and generating an image are different capabilities.</p></article>
+<article class="card"><p class="type">Size</p><h3>How big is it?</h3><p><strong>LLM</strong> and <strong>SLM</strong> mean large and small language model. There is no universal cutoff. A smaller model may be enough for a narrow task; try it on examples before deciding.</p></article>
+<article class="card"><p class="type">Architecture</p><h3>How is it built?</h3><p>A <strong>mixture of experts (MoE)</strong> can use a router to send each token to selected parts of the model. This describes internal design, not a guarantee of teaching quality.</p></article>
+<article class="card"><p class="type">Training</p><h3>What did it practice?</h3><p>In <strong>masked language modeling (MLM)</strong>, the model learns to predict hidden tokens from context. That is a way to train a model, not a list of what it can do in a classroom.</p></article>
+</div>
+<p class="overlap"><strong>These labels overlap:</strong> A model can be small and handle both text and images. A large language model can also use a mixture-of-experts design. Neither label tells you whether the model will get your discipline right.</p>
+</section>
+<section id="choose" class="working" aria-labelledby="choose-title"><div class="wrap">
+<h2 id="choose-title">Choose for the task, not the acronym</h2>
+<ol class="steps">
+<li><h3>Name the job</h3><p>Be specific about the input and the output. Do you need to revise instructions, explain a figure, or draft practice questions?</p></li>
+<li><h3>Check the data</h3><p>Check which campus tools are approved for the data you plan to use. For a first test, use public or fictional material rather than student submissions, grades, or identifiers.</p></li>
+<li><h3>Run a small trial</h3><p>Give two candidate tools the same task. Compare accuracy, alignment with your learning goal, accessibility, and how much you have to fix. Use the simplest one that meets your needs.</p></li>
+</ol>
+<aside class="overlap" aria-labelledby="efficiency-title" style="margin-bottom:1.25rem">
+<h3 id="efficiency-title">Which model is most efficient?</h3>
+<p style="margin-top:.45rem">Start with the smallest or fastest approved model that can do the job. Compare it with a more capable option on the same few examples. Count <strong>time to a usable result</strong>: waiting, retries, fact-checking, and editing. If you pay per use, compare the total cost of those attempts, not just the price of one response.</p>
+<p style="margin-top:.5rem">For example, a fast model may be enough to shorten assignment directions. If it keeps dropping a rubric requirement and you have to restore it, a slower model may save you time. Set a minimum quality bar first, then choose the option that meets it with the least effort.</p>
+</aside>
+<div class="example"><p class="type">Faculty example</p><h3>Draft a question about a chart</h3><p>Use a public chart you know well. Give one tool the chart image and another a text description or data table. Ask both to draft one question that checks interpretation, not calculation. Verify the trend, axes, and units, then check that students can answer an accessible version of the question. If the text-based approach works just as well, you may not need image input for this task.</p></div>
+</div></section>
+<section class="wrap" id="resources" aria-labelledby="resources-title">
+<h2 id="resources-title">When you see another acronym</h2>
+<details><summary>LCM, LAM, and SAM</summary><dl>
+<dt>LCM · Large Concept Model</dt><dd>In the cited research, a language modeling approach that works with sentence-level representations. It’s not a general label for every model that works with concepts.</dd>
+<dt>LAM · Large Action Model</dt><dd>A label used for systems designed to take actions. The label alone doesn’t tell you which tools the system can use or what it can do without approval.</dd>
+<dt>SAM · Segment Anything Model</dt><dd>A named model from a specific research project that identifies regions in images by generating masks.</dd>
+</dl></details>
+<div class="resources"><h3>Campus guidance and original research</h3><ul class="sources">
+<li><a href="https://genai.illinois.edu/">Illinois Enterprise GenAI</a></li>
+<li><a href="https://citl.illinois.edu/ai-fluency-certificate">CITL AI Fluency Certificate</a></li>
+<li><a href="https://jmlr.org/papers/v23/21-0998.html">Switch Transformers (MoE)</a></li>
+<li><a href="https://arxiv.org/abs/1810.04805">BERT (masked language modeling)</a></li>
+<li><a href="https://arxiv.org/abs/2412.08821">Large Concept Models</a></li>
+<li><a href="https://arxiv.org/abs/2304.02643">Segment Anything</a></li>
+</ul></div></section>
+</main>
+<footer class="wrap">Faculty teaching resource. Consult Illinois Enterprise GenAI for current tool and data guidance.</footer>
+</body>
+</html>
